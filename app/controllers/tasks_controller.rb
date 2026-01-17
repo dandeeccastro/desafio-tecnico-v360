@@ -65,6 +65,6 @@ class TasksController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def task_params
-      params.expect(task: [ :name, :done, :due_date ])
+      params.permit(:name, :done, :due_date)
     end
 end
