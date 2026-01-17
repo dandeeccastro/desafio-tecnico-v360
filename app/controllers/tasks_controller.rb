@@ -49,11 +49,14 @@ class TasksController < ApplicationController
 
   # DELETE /tasks/1 or /tasks/1.json
   def destroy
-    @task.destroy!
+    puts @task
+    @task.destroy
+    puts @task
 
     respond_to do |format|
       format.html { redirect_to tasks_path, notice: "Task was successfully destroyed.", status: :see_other }
       format.json { head :no_content }
+      format.turbo_stream
     end
   end
 
