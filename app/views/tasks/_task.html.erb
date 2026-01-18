@@ -1,9 +1,14 @@
 <%= turbo_frame_tag task do %>
   <div class="flex flex-col sm:flex-row justify-between items-center pb-5 sm:pb-0">
-      <%= form_with url: task_url(task), method: :patch, data: { controller: 'hello', action: 'change->hello#submit' } do |form| %>
-      <div class="w-full sm:w-auto my-5 space-y-5 text-xl">
-          <%= form.checkbox 'task[done]', checked: task.done, data: { action: 'change->hello#submit'} %>
-          <%= form.label 'task[done]', task.name %>
+      <%= form_with url: task_url(task), method: :patch, data: { controller: 'hello', action: 'click->hello#submit' } do |form| %>
+      <div class="flex justify-center w-full sm:w-auto my-5 space-y-5 text-xl">
+          <%= form.checkbox 'task[done]', checked: !task.done, hidden: true %>
+          <% if task.done %>
+            <%= icon 'check', class: ['shrink-0 h-full w-[20px] mr-2'] %>
+          <% else %>
+            <%= icon 'radio-circle', class: ['shrink-0 h-full w-[20px] mr-2'] %>
+          <% end %>
+            <span><%= task.name %></span>
       </div>
       <% end %>
       <div class="w-full sm:w-auto flex flex-col sm:flex-row space-x-2 space-y-2">
