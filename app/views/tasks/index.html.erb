@@ -7,7 +7,6 @@
 
   <div class="flex justify-between items-center">
     <h1 class="font-bold text-4xl">Tarefas</h1>
-    <%= link_to "Nova tarefa", new_task_path, class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white block font-medium" %>
   </div>
 
   <div id="tasks" class="min-w-full divide-y divide-gray-200 space-y-5">
@@ -17,6 +16,9 @@
       <% end %>
     <% else %>
       <p class="text-center my-10">Sem tarefas por enquanto.</p>
+    <% end %>
+    <%= turbo_frame_tag Task.new do %>
+      <%= link_to "Nova tarefa", new_task_path, class: "w-full rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white block font-medium" %>
     <% end %>
   </div>
 </div>
