@@ -4,16 +4,16 @@
       <div class="flex justify-center w-full sm:w-auto my-5 space-y-5 text-xl">
           <%= form.checkbox 'task[done]', checked: !task.done, hidden: true %>
           <% if task.done %>
-            <%= icon 'check', class: ['shrink-0 h-full w-[20px] mr-2'] %>
+            <%= icon 'check', class: 'shrink-0 h-full w-[20px] mr-2 py-2.5' %>
           <% else %>
-            <%= icon 'radio-circle', class: ['shrink-0 h-full w-[20px] mr-2'] %>
+            <%= icon 'radio-circle', class: 'shrink-0 h-full w-[20px] mr-2 py-2.5' %>
           <% end %>
             <span><%= task.name %></span>
       </div>
       <% end %>
       <div class="w-full sm:w-auto flex flex-col sm:flex-row space-x-2 space-y-2">
-        <%= link_to "Editar", edit_task_path(task), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-        <%= button_to "Deletar", task, method: :delete, class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
+        <%= link_to icon('edit'), edit_task_path(task), class: "w-full sm:w-auto text-center px-3.5 py-2.5 hover:gray-50 inline-block font-medium" %>
+        <%= button_to icon('trash'), task, method: :delete, class: "w-full sm:w-auto px-3.5 py-2.5 text-white hover:red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
       </div>
   </div>
 <% end %>
