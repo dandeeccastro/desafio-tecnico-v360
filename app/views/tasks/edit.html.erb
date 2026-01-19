@@ -1,5 +1,3 @@
 <%= turbo_frame_tag @task do %>
-  <div class="w-full">
-    <%= render "form", task: @task %>
-  </div>
+    <%= render partial: "form", task: @task, locals: { url: task_path(@task), task: @task } %>
 <% end %>

@@ -1,6 +1,9 @@
 Rails.application.routes.draw do
   resources :collections
   resources :tasks
+
+  get "/collections/:id/tasks" => "collections#new_task"
+  post "/collections/:id/tasks" => "collections#add_task"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -13,5 +16,5 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
-  root "tasks#index"
+  root "collections#index"
 end

@@ -1,5 +1,5 @@
 class CollectionsController < ApplicationController
-  before_action :set_collection, only: %i[ show edit update destroy ]
+  before_action :set_collection, only: %i[ show edit update destroy add_task new_task ]
 
   # GET /collections or /collections.json
   def index
@@ -17,6 +17,9 @@ class CollectionsController < ApplicationController
 
   # GET /collections/1/edit
   def edit
+  end
+
+  def new_task
   end
 
   # POST /collections or /collections.json
@@ -57,6 +60,20 @@ class CollectionsController < ApplicationController
     end
   end
 
+  def add_task
+    @task = @collection.tasks.create(task_params)
+    respond_to do |format|
+      if @task
+        format.html { redirect_to root_path, notice: "Tarefa adicionada à coleção com sucesso", status: :see_other }
+        format.json { render :show, status: :created, location: @collection }
+        format.turbo_stream
+      else
+        format.html { render :new, status: :unprocessable_entity }
+        format.json { render json: @collection.errors, status: :unprocessable_entity }
+      end
+    end
+  end
+
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_collection
@@ -66,5 +83,9 @@ class CollectionsController < ApplicationController
     # Only allow a list of trusted parameters through.
     def collection_params
       params.expect(collection: [ :name, :description ])
+    end
+
+    def task_params
+      params.require(:task).permit(:name, :done, :due_date, :collection_id)
     end
 end

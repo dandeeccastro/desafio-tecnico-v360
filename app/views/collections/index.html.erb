@@ -1,44 +1,6 @@
-<%= content_for :title, 'Collections' %>
-<div class="w-full">
-    <div class="flex">
-        <div class="md:w-1/3 px-2 w-full my-2">
-          <div class="flex justify-between items-center space-y-2">
-            <h1 class="font-bold text-4xl">Tarefas avulsas</h1>
-            <%= link_to "Nova tarefa", new_task_path, class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white block font-medium", data: { turbo_frame: dom_id(Task.new)} %>
-          </div>
-          <hr>
+<%= content_for :title, 'Coleções de tarefas' %>
 
-          <div id="tasks" class="w-full px-4 md:h-screen divide-l divide-gray-200 space-y-5 overflow-y-scroll">
-            <%= turbo_frame_tag Task.new %>
-            <% collectionless_tasks = Task.where(collection_id: nil) %>
-            <% if collectionless_tasks .any? %>
-              <%= render collectionless_tasks %>
-            <% else %>
-              <p class="text-center my-10">Sem tarefas por enquanto.</p>
-            <% end %>
-          </div>
-        </div>
-        <% if @collections.any? %>
-          <% @collections.each do |collection| %>
-            <div class="md:w-1/3 px-2 w-full my-2">
-              <div class="flex justify-between items-center space-y-2">
-                <h1 class="font-bold text-4xl"><%= collection.name %></h1>
-                <%= link_to "Nova tarefa", new_task_path, class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white block font-medium", data: { turbo_frame: dom_id(Task.new)} %>
-              </div>
-              <hr>
-
-              <div id="tasks" class="w-full px-4 md:h-screen divide-l divide-gray-200 space-y-5 overflow-y-scroll">
-                <%= turbo_frame_tag Task.new %>
-                <% if collection.tasks.any? %>
-                  <%= render collection.tasks %>
-                <% else %>
-                  <p class="text-center my-10">Sem tarefas por enquanto.</p>
-                <% end %>
-              </div>
-            </div>
-          <% end %>
-        <% else %>
-            <p class="text-center my-10">Você ainda não tem coleções criadas!</p>
-        <% end %>
-    </div>
+<div class="w-full flex">
+    <%= render partial: 'collection', locals: { collection: Collection.new(name: 'Tarefas sem coleção', tasks: Task.where(collection_id: nil)) } %>
+    <%= render @collections %>
 </div>

@@ -1,0 +1,3 @@
+<%= turbo_frame_tag "collection_#{@collection.id}_tasks_new" do %>
+  <%= render partial: "tasks/form", task: @task, locals: { url: "/collections/#{@collection.id}/tasks" , task: Task.new } %>
+<% end %>

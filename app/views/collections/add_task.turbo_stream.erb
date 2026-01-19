@@ -1,0 +1,2 @@
+<%= turbo_stream.prepend "collection_#{@collection.id}_tasks", @task %>
+<%= turbo_stream.update "collection_#{@collection.id}_tasks_new", '' %>
