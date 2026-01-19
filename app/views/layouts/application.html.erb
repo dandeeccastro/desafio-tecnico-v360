@@ -23,10 +23,23 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <%= render 'application/header' %>
-    <main class="container mx-auto mt-14 px-5 flex">
-      <%= yield %>
-    </main>
+  <body data-controller="hello" >
+    <div class="w-full h-16 flex items-center shadow">
+        <%= icon 'menu', class: 'm-4', data: { action: 'click->hello#toggle' } %>
+        <p class="text-xl font-semibold">
+            <%= yield :title %>
+        </p>
+    </div>
+    <div class="flex">
+        <div data-hello-target="sidebar" class="h-screen relative w-0 shadow duration-300 pt-4 flex flex-col z-10">
+            <%= link_to 'Todas as coleções', root_path, class: "w-full my-3 text-center truncate invisible" %>
+            <% Collection.all.each do |collection| %>
+              <%= link_to collection.name, collection_path(collection), class: "w-full my-3 text-center truncate invisible" %>
+            <% end %>
+        </div>
+        <main class="container mx-auto mt-14 px-5 flex">
+          <%= yield %>
+        </main>
+    </div>
   </body>
 </html>

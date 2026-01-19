@@ -1,6 +1,14 @@
-<div class="w-full h-16 mb-2 flex items-center shadow">
-  <%= icon 'menu', class: 'm-4' %>
-  <p class="text-xl font-semibold">
-      <%= yield :title %>
-  </p>
+<div class="w-full h-16 flex items-center shadow">
+    <%= icon 'menu', class: 'm-4' %>
+    <p class="text-xl font-semibold">
+        <%= yield :title %>
+    </p>
+</div>
+<div class="flex">
+    <div class="h-screen w-72 shadow duration-300 absolute pt-16 flex flex-col">
+        <%= link_to 'Todas as coleções', root_path, class: "w-full my-3 text-center" %>
+        <% Collection.all.each do |collection| %>
+          <%= link_to collection.name, collection_path(collection), class: "w-full my-3 text-center" %>
+        <% end %>
+    </div>
 </div>
