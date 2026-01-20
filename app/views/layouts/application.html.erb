@@ -33,6 +33,7 @@
     <div class="flex">
         <div data-header-target="sidebar" class="h-screen relative w-0 shadow duration-300 pt-4 flex flex-col items-center z-10">
             <%= link_to 'Todas as coleções', root_path, class: "my-3 text-center truncate invisible" %>
+            <%= link_to 'Tarefas sem coleção', tasks_path, class: "my-3 text-center truncate invisible" %>
             <% Collection.all.each do |collection| %>
               <%= link_to collection.name, collection_path(collection), class: "my-3 text-center truncate invisible" %>
             <% end %>

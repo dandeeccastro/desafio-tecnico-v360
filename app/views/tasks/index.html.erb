@@ -1,21 +1,5 @@
-<% content_for :title, "Tasks" %>
-<% if notice.present? %>
-  <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
-<% end %>
+<% content_for :title, "Tarefas sem coleção" %>
 
 <div class="lg:w-1/3 w-full">
-  <div class="flex justify-between items-center space-y-2">
-    <h1 class="font-bold text-4xl">Tarefas avulsas</h1>
-    <%= link_to "Nova tarefa", new_task_path, class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white block font-medium", data: { turbo_frame: dom_id(Task.new)} %>
-  </div>
-  <hr>
-
-  <div id="tasks" class="w-full px-4 lg:h-screen divide-l divide-gray-200 space-y-5 overflow-y-scroll">
-    <%= turbo_frame_tag Task.new %>
-    <% if @tasks.any? %>
-      <%= render @tasks %>
-    <% else %>
-      <p class="text-center my-10">Sem tarefas por enquanto.</p>
-    <% end %>
-  </div>
+    <%= render partial: 'collections/collection', locals: { collection: Collection.new(name: 'Tarefas sem coleção', tasks: @tasks) } %>
 </div>
