@@ -1,0 +1,6 @@
+pt:
+  helpers:
+    submit:
+      collection:
+        create: "Criar coleção"
+        update: "Atualizar coleção"
