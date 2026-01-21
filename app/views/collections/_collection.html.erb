@@ -12,13 +12,14 @@
     <% end %>
     <hr>
     <div class="w-full h-[50lvh] my-2 overflow-y-scroll">
-        <%= turbo_frame_tag turbo_tag_id %>
-        <div id="<%= task_list_id %>">
+        <%= turbo_frame_tag turbo_tag_id do %>
             <% if collection.tasks.empty? %>
-            <p class="text-sm w-full text-center">Sem tarefas por enquanto!</p>
-            <% else %>
-            <%= render collection.tasks %>
+                <p class="text-sm w-full text-center">Sem tarefas por enquanto!</p>
             <% end %>
+        <% end %>
+
+        <div id="<%= task_list_id %>">
+            <%= render collection.tasks %>
         </div>
     </div>
 </div>
