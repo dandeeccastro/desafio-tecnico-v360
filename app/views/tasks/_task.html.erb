@@ -1,20 +1,20 @@
 <%= turbo_frame_tag task do %>
-        <div class="flex justify-between items-center" data-controller="task">
-            <%= form_with url: task_url(task), method: :patch, data: { 'task-target': 'toggleForm' }, class: 'flex items-center w-3/4' do |form| %>
-              <%= form.checkbox 'task[done]', checked: !task.done, hidden: true %>
-              <div data-action="click->task#submit" >
-                  <% if task.done %>
-                      <%= icon 'check', class: 'shrink-0 h-full w-[20px] py-2.5' %>
-                  <% else %>
-                      <%= icon 'radio-circle', class: 'shrink-0 h-full w-[20px] py-2.5' %>
-                  <% end %>
-              </div>
-                <%= link_to(edit_task_path(task)) do %>
-                  <p class="w-full"><%= task.name %></p>
+    <div class="flex justify-between items-center" data-controller="task">
+        <%= form_with url: task_url(task), method: :patch, data: { 'task-target': 'toggleForm' }, class: 'flex items-center w-3/4' do |form| %>
+            <div data-action="click->task#submit click->collection#submit">
+                <%= form.checkbox 'task[done]', checked: !task.done, hidden: true %>
+                <% if task.done %>
+                    <%= icon 'check', class: 'shrink-0 h-full w-[20px] py-2.5' %>
+                <% else %>
+                    <%= icon 'radio-circle', class: 'shrink-0 h-full w-[20px] py-2.5' %>
                 <% end %>
-            <% end %>
-            <div class="w-1/4 h-full flex justify-end items-center flex-col sm:flex-row">
-                <%= button_to icon('trash'), task, method: :delete, class: "flex items-center w-full sm:w-auto hover:bg-red-300 rounded-md cursor-pointer" %>
             </div>
+            <%= link_to(edit_task_path(task)) do %>
+                <p class="w-full"><%= task.name %></p>
+            <% end %>
+        <% end %>
+        <div class="w-1/4 h-full flex justify-end items-center flex-col sm:flex-row">
+            <%= button_to icon('trash'), task, method: :delete, class: "flex items-center w-full sm:w-auto hover:bg-red-300 rounded-md cursor-pointer" %>
         </div>
+    </div>
 <% end %>

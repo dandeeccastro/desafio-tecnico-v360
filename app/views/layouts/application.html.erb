@@ -31,13 +31,14 @@
         </p>
     </div>
     <div class="flex">
-        <div data-header-target="sidebar" class="h-screen relative w-0 shadow duration-300 pt-4 flex flex-col items-center z-10">
-            <%= link_to 'Todas as coleções', root_path, class: "my-3 text-center truncate invisible" %>
-            <%= link_to 'Tarefas sem coleção', tasks_path, class: "my-3 text-center truncate invisible" %>
+        <div data-header-target="sidebar" class="h-screen relative w-72 shadow duration-300 pt-4 flex flex-col items-center z-10">
+            <%= link_to 'Todas as coleções', root_path, class: "my-3 text-center truncate" %>
+            <%#
+            <%= link_to 'Tarefas sem coleção', tasks_path, class: "my-3 text-center truncate" %>
             <% Collection.all.each do |collection| %>
-              <%= link_to collection.name, collection_path(collection), class: "my-3 text-center truncate invisible" %>
+              <%= link_to collection.name, collection_path(collection), class: "my-3 text-center truncate" %>
             <% end %>
-            <%= link_to 'Nova coleção', new_collection_path, class: "hover:shadow hover:font-semibold rounded-md p-2 bg-amber-500 my-3 text-center truncate invisible" %>
+            <%= link_to 'Nova coleção', new_collection_path, class: "hover:shadow hover:font-semibold rounded-md p-2 bg-amber-500 my-3 text-center truncate" %>
         </div>
         <main class="container mx-auto lg:mt-14 mt-8 px-5 flex">
           <%= yield %>

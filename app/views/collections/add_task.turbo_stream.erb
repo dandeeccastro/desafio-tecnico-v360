@@ -1,2 +1,5 @@
+<%= turbo_stream.update @collection do %>
+  <%= render partial: 'collections/progress_bar', locals: { collection: @collection } %>
+<% end %>
 <%= turbo_stream.prepend "collection_#{@collection.id}_tasks", @task %>
 <%= turbo_stream.update "collection_#{@collection.id}_tasks_new", '' %>

@@ -1,6 +1,7 @@
 <%= content_for :title, 'Coleções de tarefas' %>
 
-<div class="w-full flex flex-wrap">
+<div class="w-full flex flex-wrap space-x-2">
+    <%#
     <%= render partial: 'collection', locals: { collection: Collection.new(name: 'Tarefas sem coleção', tasks: Task.where(collection_id: nil)) } %>
     <%= render @collections %>
 </div>

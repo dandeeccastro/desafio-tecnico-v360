@@ -1,0 +1,25 @@
+<% done_tasks = collection.tasks.where(done: true).count %>
+<% all_tasks = collection.tasks.count %>
+
+<% if all_tasks == 0 %>
+  <% percent = 0 %>
+<% else %>
+  <% percent = 100 * done_tasks / all_tasks %>
+<% end %>
+
+<% if done_tasks == 0 %>
+  <% class_name = 'w-0' %>
+<% elsif done_tasks == all_tasks %>
+  <% class_name = 'w-full' %>
+<% else%>
+  <% class_name = "w-#{done_tasks}/#{all_tasks}" %>
+<% end %>
+
+<div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+  <div
+    class="h-full bg-orange-300 transition-all duration-500 ease-out"
+    style='width: <%= percent %>%'
+    data-collection-target='progressBar'
+  ></div>
+</div>
+

@@ -1,1 +1,4 @@
+<%= turbo_stream.update @task.collection do %>
+  <%= render partial: 'collections/progress_bar', locals: { collection: @task.collection } %>
+<% end %>
 <%= turbo_stream.remove @task %>
