@@ -1,9 +1,10 @@
 class CollectionsController < ApplicationController
   before_action :set_collection, only: %i[ show edit update destroy add_task new_task ]
+  before_action :authenticate_user!
 
   # GET /collections or /collections.json
   def index
-    @collections = Collection.all
+    @collections = current_user.collections
   end
 
   # GET /collections/1 or /collections/1.json
@@ -82,7 +83,7 @@ class CollectionsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def collection_params
-      params.expect(collection: [ :name, :description ])
+      params.expect(collection: [ :name, :description, :user_id ])
     end
 
     def task_params
