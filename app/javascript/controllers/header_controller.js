@@ -4,19 +4,17 @@ export default class extends Controller {
   static targets = ['sidebar'];
 
   toggle(e) {
-    if (this.sidebarTarget.classList.contains('w-72')) {
+    if (this.sidebarTarget.classList.contains('w-0')) {
+      this.sidebarTarget.classList.remove('w-0')
+      this.sidebarTarget.classList.add('w-72')
+      for (const child of this.sidebarTarget.children) {
+        child.classList.remove('invisible')
+      }
+    } else {
       this.sidebarTarget.classList.remove('w-72')
       this.sidebarTarget.classList.add('w-0')
       for (const child of this.sidebarTarget.children) {
         child.classList.add('invisible')
-      }
-    } else {
-      this.sidebarTarget.classList.remove('w-0')
-      this.sidebarTarget.classList.add('w-72')
-      for (const child of this.sidebarTarget.children) {
-        if (child.classList.contains('invisible')) {
-          child.classList.remove('invisible')
-        }
       }
     }
   }

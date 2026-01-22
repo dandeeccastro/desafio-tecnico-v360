@@ -39,8 +39,8 @@
       <% end %>
     </div>
     <div class="flex">
-      <div data-header-target="sidebar" class="h-[90lvh] relative w-72 shadow duration-300 pt-4 flex flex-col items-center justify-between z-10">
-        <div class='flex flex-col items-center'>
+      <div data-header-target="sidebar" class="w-0 h-[90lvh] relative shadow duration-300 pt-4 flex flex-col items-center justify-between z-10">
+        <div class='flex flex-col items-center invisible'>
           <%= link_to 'Minhas coleções', root_path, class: "my-3 text-center truncate" %>
           <% if user_signed_in? %>
             <% current_user.collections.each do |collection| %>
@@ -50,7 +50,7 @@
           <%= link_to 'Nova coleção', new_collection_path, class: "font-semibold rounded-md p-2 bg-orange-500 hover:bg-orange-400 text-white my-3 text-center truncate" %>
         </div>
         <% if user_signed_in? %>
-          <div class='flex flex-col items-center'>
+          <div class='flex flex-col items-center invisible'>
             <%= link_to 'Editar usuário', edit_user_registration_path, class: "my-3 text-center truncate"  %>
             <%= button_to 'Sair', destroy_user_session_path, method: :delete, class: "my-3 text-center truncate"  %>
           </div>

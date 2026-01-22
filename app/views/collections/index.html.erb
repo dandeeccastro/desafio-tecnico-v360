@@ -2,8 +2,9 @@
 
 <div class="w-full flex flex-col items-center justify-center">
     <div class="w-full flex flex-wrap space-x-2">
-        <%#
-        <%= render partial: 'collection', locals: { collection: Collection.new(name: 'Tarefas sem coleção', tasks: Task.where(collection_id: nil)) } %>
+        <div class='hidden only:flex w-full items-center justify-center' id='teste'>
+            <p>Sem coleções ainda</p>
+        </div>
         <%= render @collections %>
     </div>
 </div>

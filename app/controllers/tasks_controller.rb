@@ -42,7 +42,6 @@ class TasksController < ApplicationController
       if @task.update(task_params)
         format.html { redirect_back fallback_location: root_path, notice: "Task was successfully updated.", status: :see_other }
         format.json { render :show, status: :ok, location: @task }
-        format.turbo_stream
       else
         format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @task.errors, status: :unprocessable_entity }
