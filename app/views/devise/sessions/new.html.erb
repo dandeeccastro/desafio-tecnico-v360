@@ -11,14 +11,7 @@
         <%= f.password_field :password, autocomplete: "current-password", placeholder: 'Senha', class: "block shadow-sm rounded-md border px-3 py-2 mt-2 w-full" %>
       </div>
 
-      <% if devise_mapping.rememberable? %>
-        <div class="field">
-          <%= f.check_box :remember_me %>
-          <%= f.label :remember_me, 'Lembrar de mim' %>
-        </div>
-      <% end %>
-
-      <div class="actions">
+      <div class="actions my-2">
         <%= f.submit "Login", class: 'rounded-md bg-orange-500 hover:bg-orange-400 text-white p-2 w-full font-semibold' %>
       </div>
     <% end %>
