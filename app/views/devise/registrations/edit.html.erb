@@ -18,19 +18,15 @@
       <% end %>
 
       <div class="field">
+        <%= f.password_field :current_password, placeholder: 'Senha atual', autocomplete: "current-password", class: "block shadow-sm rounded-md border px-3 py-2 mt-2 w-full"  %>
+      </div>
+
+      <div class="field">
         <%= f.password_field :password, placeholder: 'Nova senha (deixe em branco se não quiser mudar)', autocomplete: "new-password", class: "block shadow-sm rounded-md border px-3 py-2 mt-2 w-full"  %>
-        <% if @minimum_password_length %>
-          <br />
-          <em>Mínimo de <%= @minimum_password_length %> caracteres</em>
-        <% end %>
       </div>
 
       <div class="field">
         <%= f.password_field :password_confirmation, placeholder: 'Confirmar nova senha', autocomplete: "new-password", class: "block shadow-sm rounded-md border px-3 py-2 mt-2 w-full"  %>
-      </div>
-
-      <div class="field">
-        <%= f.password_field :current_password, placeholder: 'Senha atual', autocomplete: "current-password", class: "block shadow-sm rounded-md border px-3 py-2 mt-2 w-full"  %>
       </div>
 
       <div class="actions my-2">
@@ -39,7 +35,7 @@
     <% end %>
 
     <div class='w-full flex flex-col items-center'>
-      <%= button_to "Deletar conta", registration_path(resource_name), method: :delete, form_class: 'w-full my-2 rounded-md bg-red-600 hover:bg-red-500 text-white p-2 font-semibold text-center'  %>
+      <%= button_to "Deletar conta", registration_path(resource_name), method: :delete, form_class: 'w-full mb-2 rounded-md bg-red-600 hover:bg-red-500 text-white p-2 font-semibold text-center'  %>
       <%= link_to "Voltar", :back, class: 'my-2' %>
     </div>
   </div>

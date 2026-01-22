@@ -5,8 +5,8 @@
   <div class="lg:w-2/3 w-full">
     <%= render @collection %>
   <div class='w-full flex flex-wrap items-center justify-start'>
-    <%= link_to "Editar coleção", edit_collection_path(@collection), class: "w-full md:w-fit text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium m-1" %>
-    <%= button_to "Deletar coleção", @collection, method: :delete, form_class: "w-full md:w-fit sm:inline-block", class: "rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 m-1 font-medium cursor-pointer" %>
+    <%= link_to "Editar coleção", edit_collection_path(@collection), class: "w-full md:w-fit text-center shrink-0 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium m-1" %>
+    <%= button_to "Deletar coleção", @collection, method: :delete, form_class: "w-full md:w-fit sm:inline-block", class: "w-full md:w-fit rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 m-1 font-medium cursor-pointer" %>
   </div>
   </div>
 </div>
