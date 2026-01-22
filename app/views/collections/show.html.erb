@@ -1,12 +1,12 @@
 <% content_for :title, @collection.name %>
 
-<div class="lg:w-2/3 w-full">
-  <% if notice.present? %>
-    <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
-  <% end %>
 
-  <%= render @collection %>
-
-  <%= link_to "Editar coleção", edit_collection_path(@collection), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-  <%= button_to "Deletar coleção", @collection, method: :delete, form_class: "sm:inline-block mt-2 sm:mt-0 sm:ml-2", class: "w-full rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer" %>
+<div class="w-full flex flex-col items-center justify-center">
+  <div class="lg:w-2/3 w-full">
+    <%= render @collection %>
+  </div>
+  <div class='w-full flex flex-wrap items-center justify-start'>
+    <%= link_to "Editar coleção", edit_collection_path(@collection), class: "w-fit md:w-full text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium m-1" %>
+    <%= button_to "Deletar coleção", @collection, method: :delete, form_class: "w-fit md:w-full sm:inline-block", class: "rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 m-1 font-medium cursor-pointer" %>
+  </div>
 </div>

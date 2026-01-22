@@ -1,43 +1,46 @@
-<h2>Edit <%= resource_name.to_s.humanize %></h2>
+<%= content_for :title, 'Editar Usuário'%>
 
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
+<div class='w-full flex items-center justify-center'>
+  <div class='rounded-md shadow p-8 w-3/5'>
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
+      <%= render "devise/shared/error_messages", resource: resource %>
 
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
-  </div>
+      <div class="field">
+        <%= f.text_field :username, placeholder: 'Username', autofocus: true,  autocomplete: "username", class: "block shadow-sm rounded-md border px-3 py-2 mt-2 w-full"  %>
+      </div>
 
-  <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-    <div>Currently waiting confirmation for: <%= resource.unconfirmed_email %></div>
-  <% end %>
+      <div class="field">
+        <%= f.email_field :email, placeholder: 'Email', autocomplete: "email", class: "block shadow-sm rounded-md border px-3 py-2 mt-2 w-full"  %>
+      </div>
 
-  <div class="field">
-    <%= f.label :password %> <i>(leave blank if you don't want to change it)</i><br />
-    <%= f.password_field :password, autocomplete: "new-password" %>
-    <% if @minimum_password_length %>
-      <br />
-      <em><%= @minimum_password_length %> characters minimum</em>
+      <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+        <div>Currently waiting confirmation for: <%= resource.unconfirmed_email %></div>
+      <% end %>
+
+      <div class="field">
+        <%= f.password_field :password, placeholder: 'Nova senha (deixe em branco se não quiser mudar)', autocomplete: "new-password", class: "block shadow-sm rounded-md border px-3 py-2 mt-2 w-full"  %>
+        <% if @minimum_password_length %>
+          <br />
+          <em>Mínimo de <%= @minimum_password_length %> caracteres</em>
+        <% end %>
+      </div>
+
+      <div class="field">
+        <%= f.password_field :password_confirmation, placeholder: 'Confirmar nova senha', autocomplete: "new-password", class: "block shadow-sm rounded-md border px-3 py-2 mt-2 w-full"  %>
+      </div>
+
+      <div class="field">
+        <%= f.password_field :current_password, placeholder: 'Senha atual', autocomplete: "current-password", class: "block shadow-sm rounded-md border px-3 py-2 mt-2 w-full"  %>
+      </div>
+
+      <div class="actions my-2">
+        <%= f.submit "Atualizar usuário", class: 'rounded-md bg-orange-300 p-2 w-full hover:shadow hover:font-semibold' %>
+      </div>
     <% end %>
+
+    <div class='w-full flex flex-col items-center'>
+      <%= button_to "Deletar conta", registration_path(resource_name), method: :delete, form_class: 'w-full my-2 rounded-md bg-red-300 p-2 hover:shadow hover:font-semibold'  %>
+      <%= link_to "Voltar", :back, class: 'my-2' %>
+    </div>
   </div>
-
-  <div class="field">
-    <%= f.label :password_confirmation %><br />
-    <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
-  </div>
-
-  <div class="field">
-    <%= f.label :current_password %> <i>(we need your current password to confirm your changes)</i><br />
-    <%= f.password_field :current_password, autocomplete: "current-password" %>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Update" %>
-  </div>
-<% end %>
-
-<h3>Cancel my account</h3>
-
-<div>Unhappy? <%= button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete %></div>
-
-<%= link_to "Back", :back %>
+</div>
