@@ -1,5 +1,7 @@
 <% content_for :title, "Nova coleção" %>
 
-<div class="lg:w-2/3 w-full">
-  <%= render "form", collection: @collection %>
+<div class="w-full flex flex-col items-center justify-center">
+  <div class="lg:w-2/3 w-full shadow rounded-md p-4">
+    <%= render "form", collection: @collection %>
+  </div>
 </div>
