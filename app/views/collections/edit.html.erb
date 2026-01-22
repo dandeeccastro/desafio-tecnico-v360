@@ -1,8 +1,10 @@
 <% content_for :title, "Editar #{@collection.name}" %>
 
-<div class="lg:w-2/3 w-full">
-  <%= render "form", collection: @collection %>
+<div class="w-full flex flex-col items-center justify-center">
+  <div class="lg:w-2/3 w-full">
+    <%= render "form", collection: @collection %>
 
-  <%= link_to "Cancelar", @collection, class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-  <%= link_to "Voltar para coleções", collections_path, class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+    <%= link_to "Cancelar", @collection, class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+    <%= link_to "Voltar para coleções", collections_path, class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+  </div>
 </div>

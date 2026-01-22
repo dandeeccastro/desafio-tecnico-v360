@@ -5,7 +5,7 @@
 <div data-controller='collection' class="min-w-full lg:min-w-2/7 max-h-[70lvh] my-1 px-4 shadow rounded-md">
     <div class="h-12 flex justify-between items-center">
         <h2 class="lg:text-2xl text-md font-bold text-center my-2"><%= collection.name %></h2>
-        <%= link_to icon('plus'), link_path, class: 'rounded-md bg-orange-300 size-fit p-1', data: { turbo_frame: turbo_tag_id } %>
+        <%= link_to icon('plus'), link_path, class: 'rounded-md text-white bg-orange-400 size-fit p-1', data: { turbo_frame: turbo_tag_id } %>
     </div>
     <% if collection.description %>
         <p class="mx-4 my-2 lg:text-md text-sm"><%= collection.description %></p>
