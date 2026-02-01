@@ -67,6 +67,6 @@ end
 
 gem "tailwindcss-rails", "~> 4.4"
 
-gem "rails_icons", "~> 1.5"
+gem "rails_icons", "~> 1.6"
 
 gem "devise", "~> 4.9"
